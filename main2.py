@@ -1,14 +1,16 @@
 import random
 
 def main():
-    print("数当てゲームへようこそ！")
+    print("🎲 数当てゲームへようこそ！")
     print("1から100までの数字を当ててください。")
 
     secret_number = random.randint(1, 100)
+    attempts = 0
 
     while True:
         try:
-            guess = int(input("1から100までの数字を入力してください: "))
+            guess = int(input("数字を入力してください（1〜100）: "))
+            attempts += 1
 
             if guess < 1 or guess > 100:
                 print("⚠️ 1〜100の範囲で入力してください。")
@@ -19,7 +21,7 @@ def main():
             elif guess > secret_number:
                 print("🔽 もっと小さい数字です。")
             else:
-                print(f"🎉 正解です！")
+                print(f"🎉 正解です！{attempts} 回で当てました！")
                 break
 
         except ValueError:
